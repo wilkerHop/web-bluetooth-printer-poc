@@ -21,7 +21,12 @@ export default function Home() {
       setIsConnected(true);
     } catch (err) {
       console.error(err);
-      const message = err instanceof Error ? err.message : String(err);
+      let message = err instanceof Error ? err.message : String(err);
+      
+      if (message.includes("globally disabled")) {
+        message = "Bluetooth is disabled in your browser settings. Please check chrome://settings/content/bluetooth or generic browser permissions.";
+      }
+      
       setError(message || "Failed to connect");
       setIsConnected(false);
     }
